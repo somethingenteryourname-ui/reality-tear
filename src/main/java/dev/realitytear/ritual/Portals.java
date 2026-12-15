@@ -45,7 +45,7 @@ public final class Portals {
     }
 
     public static Vec3d tearCenter(BlockPos anchor) {
-        return Vec3d.ofBottomCenter(anchor).add(0, 3.7, 0);
+        return Vec3d.ofBottomCenter(anchor).add(0, 4.1, 0);
     }
 
     public static void tickAnchor(ServerWorld w, BlockPos pos) {
@@ -62,8 +62,8 @@ public final class Portals {
         if (!intact(list)) {
             if (list != null) Vfx.killAll(list);
             list = new ArrayList<>();
-            DisplayEntity crack = Vfx.tear(w, mid, Fx.PURPLE, 2.4f, 5.2f, -1);
-            DisplayEntity glow = Vfx.glow(w, mid, Vfx.Sprite.FLARE, Fx.VIOLET, 6f, -1);
+            DisplayEntity crack = Vfx.tear(w, mid, Fx.PURPLE, 3.4f, 6.2f, -1);
+            DisplayEntity glow = Vfx.glow(w, mid, Vfx.Sprite.FLARE, Fx.VIOLET, 7.5f, -1);
             if (crack != null) list.add(crack);
             if (glow != null) list.add(glow);
             LIVE.put(k, list);
@@ -71,8 +71,8 @@ public final class Portals {
         // breathe
         if (time % 40 < ANCHOR_INTERVAL && list.size() > 0) {
             boolean big = (time / 40) % 2 == 0;
-            Vfx.scaleTo(list.get(0), new Vector3f(big ? 2.6f : 2.25f, big ? 5.0f : 5.4f, 1f), new Quaternionf(), 40);
-            if (list.size() > 1) Vfx.scaleTo(list.get(1), big ? 6.6f : 5.6f, 40);
+            Vfx.scaleTo(list.get(0), new Vector3f(big ? 3.7f : 3.2f, big ? 6.0f : 6.5f, 1f), new Quaternionf(), 40);
+            if (list.size() > 1) Vfx.scaleTo(list.get(1), big ? 8.2f : 7.0f, 40);
         }
         Fx.p(w, ParticleTypes.REVERSE_PORTAL, mid, 5, 0.6, 2.0, 0.6, 0.04);
         Fx.p(w, Fx.dust(Fx.PURPLE, 1.2f), mid, 2, 0.9, 2.3, 0.9, 0);
@@ -80,7 +80,7 @@ public final class Portals {
         if (time % 80 < ANCHOR_INTERVAL) Fx.sound(w, mid, SoundEvents.BLOCK_PORTAL_AMBIENT, 0.7f, 0.6f);
 
         // anyone stepping into the tear crosses over
-        Box inside = new Box(pos.getX() - 0.4, pos.getY() + 1, pos.getZ() - 0.4, pos.getX() + 1.4, pos.getY() + 6.2, pos.getZ() + 1.4);
+        Box inside = new Box(pos.getX() - 0.4, pos.getY() + 1, pos.getZ() - 0.4, pos.getX() + 1.4, pos.getY() + 7.0, pos.getZ() + 1.4);
         for (ServerPlayerEntity p : w.getEntitiesByClass(ServerPlayerEntity.class, inside, pl -> pl.isAlive() && !pl.isSpectator())) {
             Travel.enter(p, w, pos);
         }
@@ -105,7 +105,7 @@ public final class Portals {
         if (!intact(list) || list.size() != 2 + cores) {
             if (list != null) Vfx.killAll(list);
             list = new ArrayList<>();
-            DisplayEntity crack = Vfx.tear(w, mid, 0xE0B0FF, 4.2f, 10f, -1);
+            DisplayEntity crack = Vfx.tear(w, mid, 0xE0B0FF, 5.4f, 10.5f, -1);
             DisplayEntity glow = Vfx.glow(w, mid, Vfx.Sprite.FLARE, Fx.PURPLE, 10f, -1);
             if (crack != null) list.add(crack);
             if (glow != null) list.add(glow);
@@ -117,7 +117,7 @@ public final class Portals {
         }
         if (time % 60 < HEART_INTERVAL) {
             boolean big = (time / 60) % 2 == 0;
-            Vfx.scaleTo(list.get(0), new Vector3f(big ? 4.6f : 3.9f, big ? 9.6f : 10.4f, 1f), new Quaternionf(), 60);
+            Vfx.scaleTo(list.get(0), new Vector3f(big ? 5.8f : 5.0f, big ? 10.0f : 11.0f, 1f), new Quaternionf(), 60);
         }
         // orbs circle the tear
         for (int i = 2; i < list.size(); i++) {

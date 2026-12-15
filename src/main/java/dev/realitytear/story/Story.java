@@ -4,8 +4,6 @@ import dev.realitytear.data.TearData;
 import dev.realitytear.net.Net;
 import dev.realitytear.util.Fx;
 import dev.realitytear.util.Scheduler;
-import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.network.packet.s2c.play.SubtitleS2CPacket;
 import net.minecraft.network.packet.s2c.play.TitleFadeS2CPacket;
 import net.minecraft.network.packet.s2c.play.TitleS2CPacket;
@@ -152,7 +150,6 @@ public final class Story {
         Net.screen(p, Net.GLITCH, 14, 0.6f);
         Net.screen(p, Net.VISION, total, 0.9f);
         Net.shakePlayer(p, 0.8f, 14);
-        p.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, total, 0, false, false, false));
         Fx.sound(w, p.getEntityPos(), SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 1.2f, 0.5f);
         Fx.sound(w, p.getEntityPos(), SoundEvents.AMBIENT_CAVE, 1.0f, 0.8f);
         title(p, Text.literal(""), Text.literal("~ " + v.title() + " ~").styled(st -> st.withItalic(true).withColor(VISION_COLOR)), 10, 50, 20);

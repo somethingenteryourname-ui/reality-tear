@@ -107,7 +107,7 @@ public final class TearEvent {
         if (!ACTIVE.add(p.getUuid())) return;
         BlockPos spot = findSpot(w, p);
         Vec3d base = Vec3d.ofBottomCenter(spot);
-        Vec3d mid = base.add(0, 2.6, 0);
+        Vec3d mid = base.add(0, 3.2, 0);
         RealityTear.LOG.info("A tear in reality opened for {} at {}", p.getName().getString(), spot);
 
         List<DisplayEntity> shapes = new ArrayList<>();
@@ -151,8 +151,8 @@ public final class TearEvent {
                 if (crack[0] != null) shapes.add(crack[0]);
                 if (core[0] != null) shapes.add(core[0]);
                 Vfx.next(null, () -> {
-                    Vfx.scaleTo(crack[0], new Vector3f(2.4f, 5.2f, 1f), new Quaternionf(), 12);
-                    Vfx.scaleTo(core[0], 5.5f, 12);
+                    Vfx.scaleTo(crack[0], new Vector3f(3.6f, 6.6f, 1f), new Quaternionf(), 12);
+                    Vfx.scaleTo(core[0], 7.5f, 12);
                 });
                 DisplayEntity ring = Vfx.groundRing(w, base.add(0, 0.08, 0), Fx.PURPLE, 0.5f, 40);
                 Vfx.next(null, () -> Vfx.scaleTo(ring, new Vector3f(12f), new Quaternionf().rotationX((float) (-Math.PI / 2)), 24));
@@ -195,7 +195,7 @@ public final class TearEvent {
                 if (t % 20 == 0) {
                     // breathe
                     float f = (t / 20) % 2 == 0 ? 1.08f : 0.94f;
-                    Vfx.scaleTo(crack[0], new Vector3f(2.4f * f, 5.2f * (2f - f), 1f), new Quaternionf(), 20);
+                    Vfx.scaleTo(crack[0], new Vector3f(3.6f * f, 6.6f * (2f - f), 1f), new Quaternionf(), 20);
                     Fx.sound(w, mid, SoundEvents.ENTITY_WARDEN_HEARTBEAT, 1.4f, 0.6f + Math.min(0.8f, t / 200f));
                 }
                 if (t % 50 == 0) Fx.sound(w, mid, SoundEvents.BLOCK_PORTAL_AMBIENT, 1.2f, 0.6f);
@@ -203,7 +203,7 @@ public final class TearEvent {
                 if (t % 5 == 0) {
                     for (int i = 0; i < debris.size(); i++) {
                         double a = t * 0.04 + i * Math.PI * 2 / debris.size();
-                        double r = 2.2 + (i % 3) * 0.6;
+                        double r = 2.8 + (i % 3) * 0.7;
                         Vec3d to = mid.add(Math.cos(a) * r, Math.sin(t * 0.05 + i) * 0.8 - 0.5 + (i % 3) * 0.6, Math.sin(a) * r);
                         Vfx.moveTo(debris.get(i), to);
                         Vfx.blockTo(debris.get(i), 0.5f + (i % 2) * 0.2f,
@@ -223,13 +223,13 @@ public final class TearEvent {
             if (state[0] == 1) {
                 int c = age - closeAge[0];
                 if (c == 0) {
-                    Vfx.scaleTo(crack[0], new Vector3f(3.2f, 5.6f, 1f), new Quaternionf(), 3);
+                    Vfx.scaleTo(crack[0], new Vector3f(4.6f, 7.0f, 1f), new Quaternionf(), 3);
                     Fx.sound(w, mid, SoundEvents.BLOCK_RESPAWN_ANCHOR_DEPLETE, 2f, 0.5f);
                     Net.screen(p, Net.GLITCH, 10, 0.8f);
                     Fx.implode(w, ParticleTypes.REVERSE_PORTAL, mid, 5, 80, 1.2);
                 }
                 if (c == 4) {
-                    Vfx.scaleTo(crack[0], new Vector3f(0.02f, 6.0f, 1f), new Quaternionf(), 3);
+                    Vfx.scaleTo(crack[0], new Vector3f(0.02f, 7.6f, 1f), new Quaternionf(), 3);
                     Vfx.scaleTo(core[0], 0.3f, 4);
                 }
                 if (c == 8) {

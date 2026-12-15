@@ -72,7 +72,7 @@ public final class AnchorRitual {
     }
 
     private static boolean roomAbove(ServerWorld w, BlockPos anchor) {
-        for (int h = 1; h <= 6; h++) {
+        for (int h = 1; h <= 7; h++) {
             if (!w.getBlockState(anchor.up(h)).isReplaceable()) return false;
         }
         return true;
@@ -116,7 +116,7 @@ public final class AnchorRitual {
             Fx.sound(w, Vec3d.ofCenter(anchor), SoundEvents.BLOCK_RESPAWN_ANCHOR_DEPLETE, 1f, 1.2f);
             if (scar == null) Story.thought(p, "The anchor has nothing to grip. It has to be within 16 blocks of the Reality Scar.");
             else if (pylons.size() < 4) Story.thought(p, "The seam would just slip away. It needs 4 Seam Pylons within 6 blocks of the anchor.");
-            else Story.thought(p, "There's no room for the tear. Clear 6 blocks of space above the anchor.");
+            else Story.thought(p, "There's no room for the tear. Clear 7 blocks of space above the anchor.");
             return false;
         }
         if (!p.getAbilities().creativeMode) key.decrement(1);
@@ -128,7 +128,7 @@ public final class AnchorRitual {
     public static void run(ServerPlayerEntity p, ServerWorld w, BlockPos anchor, List<BlockPos> pylons, BlockPos scar) {
         RUNNING.add(anchor.asLong());
         Vec3d top = Vec3d.ofCenter(anchor).add(0, 0.6, 0);
-        Vec3d mid = Vec3d.ofBottomCenter(anchor).add(0, 3.7, 0);
+        Vec3d mid = Portals.tearCenter(anchor);
         List<DisplayEntity> shapes = new ArrayList<>();
         final DisplayEntity[] crystal = new DisplayEntity[1];
         final DisplayEntity[] halo = new DisplayEntity[1];
@@ -208,7 +208,7 @@ public final class AnchorRitual {
                 Vfx.kill(halo[0]);
                 crack[0] = Vfx.tear(w, mid, Fx.PURPLE, 0.05f, 0.5f, 40);
                 if (crack[0] != null) shapes.add(crack[0]);
-                Vfx.next(null, () -> Vfx.scaleTo(crack[0], new Vector3f(2.4f, 5.2f, 1f), new Quaternionf(), 10));
+                Vfx.next(null, () -> Vfx.scaleTo(crack[0], new Vector3f(3.4f, 6.2f, 1f), new Quaternionf(), 10));
                 Fx.sound(w, mid, SoundEvents.BLOCK_END_PORTAL_SPAWN, 2f, 0.6f);
                 Fx.sound(w, mid, SoundEvents.ENTITY_WITHER_SPAWN, 1.2f, 0.8f);
                 Fx.sound(w, mid, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.5f, 0.5f);

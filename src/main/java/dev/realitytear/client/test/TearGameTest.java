@@ -198,7 +198,7 @@ public class TearGameTest implements FabricClientGameTest {
 
             // a core island and its guardians
             BlockPos ped = Fracture.pedestal(0);
-            tp(sp, true, ped.getX() - 6.5, ped.getY(), ped.getZ() + 0.5, -90f, 10f);
+            tp(sp, true, ped.getX() - 4.5, ped.getY() + 1, ped.getZ() + 0.5, -90f, 15f);
             ctx.waitTicks(40);
             sp.getClientWorld().waitForChunksRender();
             ctx.takeScreenshot("17_core_island");
@@ -214,7 +214,7 @@ public class TearGameTest implements FabricClientGameTest {
             sp.getServer().runCommand("kill @e[type=minecraft:zombie]");
 
             // the heart and the ending
-            tp(sp, true, 0.5, 73, 12.5, 180f, -20f);
+            tp(sp, true, 7.5, 73, 16.5, 157f, -12f);
             ctx.waitTicks(40);
             sp.getClientWorld().waitForChunksRender();
             ctx.takeScreenshot("19_seam_heart");
