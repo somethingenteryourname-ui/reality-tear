@@ -61,8 +61,8 @@ public class TearGameTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         ctx.runOnClient(mc -> {
-            mc.options.getViewDistance().setValue(8);
-            mc.options.getSimulationDistance().setValue(6);
+            mc.options.getViewDistance().setValue(5);
+            mc.options.getSimulationDistance().setValue(5);
         });
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getClientWorld().waitForChunksRender();
