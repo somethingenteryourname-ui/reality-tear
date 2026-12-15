@@ -307,6 +307,12 @@ public final class Fracture {
             int y = (int) Math.round(from.getY() + (to.getY() - from.getY()) * f);
             int x = (int) Math.floor(a.x + dir.x * t), z = (int) Math.floor(a.z + dir.z * t);
             BlockState st = (i % 2 == 0 ? ModBlocks.GLITCH_BLOCK : ModBlocks.FRACTURED_STONE).getDefaultState();
+            // only over the void: no stones sitting on top of an island
+            boolean overLand = false;
+            for (int dy = 0; dy <= 8 && !overLand; dy++) {
+                if (!w.getBlockState(new BlockPos(x, y - dy, z)).isAir() || !w.getBlockState(new BlockPos(x + 1, y - dy, z + 1)).isAir()) overLand = true;
+            }
+            if (overLand) continue;
             for (int dx = 0; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) {
                 BlockPos p = new BlockPos(x + dx, y, z + dz);
                 if (w.getBlockState(p).isAir()) set(w, p, st);
