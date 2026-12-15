@@ -327,7 +327,8 @@ public final class TearEvent {
             item.setToDefaultPickupDelay();
             w.spawnEntity(item);
         }
-        TearData.update(p, d -> d.withScar(scarPos.toImmutable()).atLeast(1));
+        final BlockPos scarAt = scarPos.toImmutable();
+        TearData.update(p, d -> d.withScar(scarAt).atLeast(1));
         Advancements.grant(p, "root");
         Advancements.grant(p, "the_tear");
     }
