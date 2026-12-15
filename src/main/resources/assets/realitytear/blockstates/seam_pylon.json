@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "realitytear:block/seam_pylon"
+    },
+    "lit=true": {
+      "model": "realitytear:block/seam_pylon_lit"
+    }
+  }
+}

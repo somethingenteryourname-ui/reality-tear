@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "realitytear:block/rift_anchor"
+    },
+    "open=true": {
+      "model": "realitytear:block/rift_anchor_open"
+    }
+  }
+}

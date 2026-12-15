@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "EDE",
+    "CRC"
+  ],
+  "key": {
+    "C": "minecraft:crying_obsidian",
+    "R": "realitytear:resonant_shard",
+    "E": "minecraft:ender_eye",
+    "D": "minecraft:diamond_block"
+  },
+  "result": {
+    "id": "realitytear:rift_anchor",
+    "count": 1
+  }
+}

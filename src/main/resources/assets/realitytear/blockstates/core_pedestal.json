@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "has_core=false": {
+      "model": "realitytear:block/core_pedestal"
+    },
+    "has_core=true": {
+      "model": "realitytear:block/core_pedestal_full"
+    }
+  }
+}

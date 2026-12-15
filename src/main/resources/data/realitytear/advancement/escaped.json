@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "realitytear:shard_of_the_real"
+    },
+    "title": "Escape Reality",
+    "description": "Put all four Seam Cores in the Seam Heart",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "parent": "realitytear:seam_core"
+}

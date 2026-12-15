@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "realitytear:rift_shard"
+    },
+    "title": "Reality Tear",
+    "description": "Something is wrong with the world",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:block/crying_obsidian"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ]
+}

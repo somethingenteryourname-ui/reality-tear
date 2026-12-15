@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "realitytear:block/rift_anchor_top_open",
+    "side": "realitytear:block/rift_anchor_side_open",
+    "bottom": "realitytear:block/rift_anchor_bottom_open"
+  }
+}

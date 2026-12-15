@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RLR",
+    " S "
+  ],
+  "key": {
+    "R": "realitytear:resonant_shard",
+    "L": "minecraft:spyglass",
+    "S": "realitytear:bottled_static"
+  },
+  "result": {
+    "id": "realitytear:seam_lens",
+    "count": 1
+  }
+}

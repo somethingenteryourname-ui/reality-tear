@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DAD",
+    "ASA",
+    "DAD"
+  ],
+  "key": {
+    "D": "realitytear:fracture_dust",
+    "A": "minecraft:amethyst_shard",
+    "S": "realitytear:rift_shard"
+  },
+  "result": {
+    "id": "realitytear:resonant_shard",
+    "count": 2
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "RXR",
+    "GSG"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "S": "realitytear:bottled_static",
+    "R": "realitytear:resonant_shard",
+    "X": "realitytear:rift_shard"
+  },
+  "result": {
+    "id": "realitytear:tear_key",
+    "count": 1
+  }
+}

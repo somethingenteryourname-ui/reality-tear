@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "realitytear",
+  "version": "${version}",
+  "name": "Reality Tear",
+  "description": "A tear in reality opens in front of you, then snaps shut. Study what it left behind, learn how it happened, rebuild it with cool dramatic rituals, cross into the Fracture, and escape reality.",
+  "authors": [
+    "Vorinity_"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/realitytear/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.realitytear.RealityTear"
+    ],
+    "client": [
+      "dev.realitytear.client.RealityTearClient"
+    ],
+    "fabric-client-gametest": [
+      "dev.realitytear.client.test.TearGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "realitytear.mixins.json"
+  ]
+}

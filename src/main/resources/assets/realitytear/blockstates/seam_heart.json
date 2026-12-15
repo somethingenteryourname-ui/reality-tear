@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "cores=0": {
+      "model": "realitytear:block/seam_heart"
+    },
+    "cores=1": {
+      "model": "realitytear:block/seam_heart"
+    },
+    "cores=2": {
+      "model": "realitytear:block/seam_heart"
+    },
+    "cores=3": {
+      "model": "realitytear:block/seam_heart"
+    },
+    "cores=4": {
+      "model": "realitytear:block/seam_heart"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "realitytear:block/reality_scar"
+    },
+    "charge=1": {
+      "model": "realitytear:block/reality_scar"
+    },
+    "charge=2": {
+      "model": "realitytear:block/reality_scar"
+    },
+    "charge=3": {
+      "model": "realitytear:block/reality_scar"
+    }
+  }
+}

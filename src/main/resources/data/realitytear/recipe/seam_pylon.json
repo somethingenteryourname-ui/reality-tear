@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "OEO",
+    "OOO"
+  ],
+  "key": {
+    "R": "realitytear:resonant_shard",
+    "E": "minecraft:end_rod",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "realitytear:seam_pylon",
+    "count": 1
+  }
+}

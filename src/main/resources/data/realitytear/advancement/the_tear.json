@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "realitytear:rift_shard"
+    },
+    "title": "It Closed",
+    "description": "See a tear in reality snap shut in front of you",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "parent": "realitytear:root"
+}
